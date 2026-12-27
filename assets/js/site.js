@@ -16,13 +16,63 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (navItems.length && sections.length) {
+    function activateHash() {
+      const linkedSection = Array.from(sections).find((section) => '#' + section.id === window.location.hash);
+      setActive(linkedSection ? linkedSection.id : sections[0].id);
+    }
+
     navItems.forEach((button) => {
-      button.addEventListener('click', function () {
+      button.addEventListener('click', function (event) {
+        if (this.tagName === 'A') {
+          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+        }
         setActive(this.dataset.target);
+        window.location.hash = this.dataset.target;
       });
     });
 
-    setActive(sections[0].id);
+    window.addEventListener('hashchange', activateHash);
+    activateHash();
+  }
+
+  const projectTabList = document.querySelector('.project-tabs');
+  const projectTabs = Array.from(document.querySelectorAll('.project-tab'));
+
+  if (projectTabList && projectTabs.length) {
+    function selectProjectTab(selectedTab) {
+      projectTabs.forEach(function (tab) {
+        const selected = tab === selectedTab;
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panel.hidden = !selected;
+      });
+    }
+
+    projectTabs.forEach(function (tab, index) {
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.tabIndex = 0;
+      tab.addEventListener('click', function () {
+        selectProjectTab(tab);
+      });
+      tab.addEventListener('keydown', function (event) {
+        let nextIndex;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % projectTabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + projectTabs.length) % projectTabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = projectTabs.length - 1;
+        else return;
+        event.preventDefault();
+        projectTabs[nextIndex].focus();
+        selectProjectTab(projectTabs[nextIndex]);
+      });
+    });
+
+    selectProjectTab(projectTabs[0]);
+    projectTabList.hidden = false;
   }
 
   const searchInput = document.getElementById('skillSearch');

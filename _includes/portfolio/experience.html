@@ -14,14 +14,18 @@
   </div>
 
   <div class="timeline">
+    {% assign experience_companies = 'edenred|avanade|capgemini|porini' | split: '|' %}
+    {% for experience_company in experience_companies %}
     <article class="timeline-item">
+      {% case experience_company %}
+      {% when 'edenred' %}
       <div class="topline">
-        <h4>
+        <h3>
           <span class="inline-chip inline-chip-large">
-            <img src="{{ '/assets/images/edenred.png' | relative_url }}" width="130" height="80" alt="Edenred" />
+            <img src="{{ '/assets/images/edenred.png' | relative_url }}" width="130" height="80" alt="" />
             Edenred Italy | Senior Data Engineer - Data Platform Lead
           </span>
-        </h4>
+        </h3>
         <span class="period">October 2023 — Current</span>
       </div>
       <ul>
@@ -31,32 +35,57 @@
         </li>
         <li>
           <strong>Data Platform Architecture &amp; Implementation:</strong> designed and built from scratch a Microsoft Azure
-          datalakehouse based on Medallion architecture (Bronze, Silver, Gold).
+          data lakehouse based on Medallion architecture (Bronze, Silver, Gold).
         </li>
         <li>
           <strong>Business Intelligence &amp; Reporting:</strong> management of the IBM Cognos Analytics and Microsoft Power BI
-          Premium Capacity infrastructure to support analytics needs across BU’s.
+          Premium Capacity infrastructure to support analytics needs across BUs.
         </li>
         <li>
           <strong>Stakeholder Engagement:</strong> collection and analysis of business and technical requirements, translation into
           architectural decisions and implementation roadmaps; cross-functional support to Analytics and Infrastructure teams.
         </li>
       </ul>
-    </article>
 
-    <article class="timeline-item">
+      <section class="case-study" aria-labelledby="edenred-case-study-title">
+        <span class="kicker">Featured project</span>
+        <h4 id="edenred-case-study-title">Data Platform Modernization</h4>
+        <div class="case-study-highlights">
+          <div>
+            <span class="case-study-icon" aria-hidden="true">🎯</span>
+            <strong>Challenge</strong>
+            <p>Modernize an on-premises legacy data warehouse facing growing volumes of data.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">👨‍💻</span>
+            <strong>My role</strong>
+            <p>Azure architecture, infrastructure and Python+SQL backend development.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">🔨</span>
+            <strong>Technologies</strong>
+            <p>Azure Databricks, Python, SQL and dbt.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">📈</span>
+            <strong>Contribution</strong>
+            <p>Delivered a new Azure data lakehouse with improved performance, scalability and data governance, while upskilling the team.</p>
+          </div>
+        </div>
+      </section>
+      {% when 'avanade' %}
       <div class="topline">
-        <h4>
+        <h3>
           <span class="inline-chip inline-chip-large">
-            <img src="{{ '/assets/images/avanade.svg' | relative_url }}" width="150" height="50" alt="Avanade" />
+            <img src="{{ '/assets/images/avanade.svg' | relative_url }}" width="150" height="50" alt="" />
             Avanade Italy | Senior Data Infrastructure Consultant
           </span>
-        </h4>
+        </h3>
         <span class="period">January 2022 — September 2023</span>
       </div>
       <ul>
         <li>
-          <strong>Data Platform Infrastructure:</strong> BI solutions and architectures implementations on Microsoft Azure Cloud for
+          <strong>Data Platform Infrastructure:</strong> implementation of BI solutions and architectures on Microsoft Azure Cloud for
           ERP (Dynamics 365 F&amp;O) and CRM (Dynamics 365 CS) projects.
         </li>
         <li>
@@ -66,59 +95,107 @@
           <strong>SQL Data Migrations:</strong> migration of SQL Database application workloads.
         </li>
         <li>
-          <strong>Training and coordination of junior resources:</strong> in technical and functional activities for infrastructure
+          <strong>Training and coordination of junior team members:</strong> in technical and functional activities for infrastructure
           project management on Azure Cloud.
         </li>
       </ul>
-    </article>
-
-    <article class="timeline-item">
+      <section class="case-study" aria-labelledby="avanade-case-study-title">
+        <span class="kicker">Role spotlight</span>
+        <h4 id="avanade-case-study-title">Azure Data Infrastructure</h4>
+        <div class="case-study-highlights">
+          <div>
+            <span class="case-study-icon" aria-hidden="true">🎯</span>
+            <strong>Challenge</strong>
+            <p>Support the deployment and management of data platforms for data analytics projects.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">👨‍💻</span>
+            <strong>My role</strong>
+            <p>Infrastructure consultant specializing in data and analytics.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">🔨</span>
+            <strong>Technologies</strong>
+            <p>Azure SQL, Synapse, Data Factory, Entra ID, Azure subscriptions and Power BI Premium.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">📈</span>
+            <strong>Contribution</strong>
+            <p>Brought data engineering expertise to infrastructure decisions and delivery.</p>
+          </div>
+        </div>
+      </section>
+      {% when 'capgemini' %}
       <div class="topline">
-        <h4>
+        <h3>
           <span class="inline-chip inline-chip-large">
-            <img src="{{ '/assets/images/capgemini.svg' | relative_url }}" width="150" height="50" alt="Capgemini" />
+            <img src="{{ '/assets/images/capgemini.svg' | relative_url }}" width="150" height="50" alt="" />
             Capgemini Italy | Senior Business Intelligence Consultant
           </span>
-        </h4>
+        </h3>
         <span class="period">November 2019 — December 2021</span>
       </div>
       <ul>
         <li>
-          <strong>Technical Leader:</strong> BI developments and architectures implementation on Microsoft Azure Cloud for Retail and
+          <strong>Technical Leader:</strong> BI development and architecture implementation on Microsoft Azure Cloud for Retail and
           Manufacturing sectors, with Microsoft Dynamics 365 Finance And Operations and Microsoft Dynamics 365 Business Central ERP.
         </li>
         <li>
-          <strong>Delivery Management:</strong> organizing SOW’s with client IT contacts and functional meetings with business users;
-          participation in Operational and Steering Committee.
+          <strong>Delivery Management:</strong> coordinated statements of work (SOWs) with client IT contacts and functional
+          meetings with business users; participated in operational and steering committees.
         </li>
         <li>
           <strong>Technical and architectural support:</strong> for presales activities.
         </li>
         <li>
-          <strong>Training and coordination of junior resources:</strong> in technical and functional activities for BI and Analytics
+          <strong>Training and coordination of junior team members:</strong> in technical and functional activities for BI and Analytics
           project management.
         </li>
       </ul>
-    </article>
-
-    <article class="timeline-item">
+      <section class="case-study" aria-labelledby="capgemini-case-study-title">
+        <span class="kicker">Featured project</span>
+        <h4 id="capgemini-case-study-title">Azure Data Warehouse Migration</h4>
+        <div class="case-study-highlights">
+          <div>
+            <span class="case-study-icon" aria-hidden="true">🎯</span>
+            <strong>Challenge</strong>
+            <p>Migrate an on-premises data warehouse while moving to Dynamics 365 Finance &amp; Operations.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">👨‍💻</span>
+            <strong>My role</strong>
+            <p>BI consulting and technical delivery for Azure data warehouse solutions.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">🔨</span>
+            <strong>Technologies</strong>
+            <p>Azure Synapse Analytics, Data Factory, SSAS Tabular and Power BI.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">📈</span>
+            <strong>Contribution</strong>
+            <p>Delivered a new Azure data warehouse supporting analytics with the new D365 ERP.</p>
+          </div>
+        </div>
+      </section>
+      {% when 'porini' %}
       <div class="topline">
-        <h4>
+        <h3>
           <span class="inline-chip inline-chip-large">
-            <img src="{{ '/assets/images/porini.jpg' | relative_url }}" width="150" height="50" alt="Porini" />
-            Porini | Data Scientist - BI Consultant - Instructor
+            <img src="{{ '/assets/images/porini.jpg' | relative_url }}" width="150" height="50" alt="" />
+            Porini | Business Intelligence And Data Science Consultant
           </span>
-        </h4>
+        </h3>
         <span class="period">October 2016 — October 2019</span>
       </div>
       <ul>
         <li>
-          <strong>Data Scientist:</strong> use of R language for Machine Learning models creation, and deployment with Azure Machine
-          Learning Studio for BI solutions integration.
+          <strong>Data Scientist:</strong> use of R language to create machine learning models and deploy them with Azure Machine Learning
+          Studio for integration into BI solutions.
         </li>
         <li>
           <strong>Consultant:</strong> use of SQL Server Integration Services for ETL procedures, SQL Server Management Studio for
-          database management, and SQL Server Analysis Services for Tabular data models creation; use of Microsoft Power BI Desktop
+          database management, and SQL Server Analysis Services for the creation of tabular data models; use of Microsoft Power BI Desktop
           reporting software.
         </li>
         <li>
@@ -127,6 +204,61 @@
           Sparklyr, Power BI.
         </li>
       </ul>
+      <section class="case-study" aria-labelledby="porini-case-study-title">
+        <span class="kicker">Role spotlight</span>
+        <h4 id="porini-case-study-title">BI, Data Science &amp; Training</h4>
+        <div class="case-study-highlights">
+          <div>
+            <span class="case-study-icon" aria-hidden="true">🎯</span>
+            <strong>Challenge</strong>
+            <p>Support business intelligence and predictive analytics across projects.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">👨‍💻</span>
+            <strong>My role</strong>
+            <p>BI consultant, data scientist and instructor.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">🔨</span>
+            <strong>Technologies</strong>
+            <p>SQL Server, SSIS, SSAS Tabular, Power BI, R and Azure Machine Learning Studio.</p>
+          </div>
+          <div>
+            <span class="case-study-icon" aria-hidden="true">📈</span>
+            <strong>Contribution</strong>
+            <p>Delivered analytics solutions and shared knowledge through client and partner training.</p>
+          </div>
+        </div>
+      </section>
+      {% endcase %}
+
+      {% capture company_skills %}
+        {% for skill in site.data.skills %}
+          {% assign skill_companies = skill.companies | downcase | split: '|' %}
+          {% for company in skill_companies %}
+            {% assign company_key = company | strip %}
+            {% if company_key == experience_company %}
+              <li class="experience-skill">{{ skill.name | escape }}</li>
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% endcapture %}
+      {% assign company_skills = company_skills | strip %}
+      {% unless company_skills == empty %}
+        <a class="experience-skills nav-trigger" href="#skills" data-target="skills" aria-label="View all skills used at {{ experience_company | capitalize | escape }}">
+          <h4>Skills used</h4>
+          <div class="experience-skills-viewport">
+            <ul class="experience-skill-list">
+              {{ company_skills }}
+            </ul>
+            <ul class="experience-skill-list" aria-hidden="true">
+              {{ company_skills }}
+            </ul>
+          </div>
+        </a>
+      {% endunless %}
     </article>
+    {% endfor %}
   </div>
 </section>

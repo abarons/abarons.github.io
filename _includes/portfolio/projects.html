@@ -4,6 +4,40 @@
       <h3>PROJECTS</h3>
     </div>
   </div>
-  <p>WORK IN PROGRESS</p>
-  <img src="{{ '/assets/images/wip.png' | relative_url }}" width="500" height="500" alt="WIP" />
+
+  <p class="projects-intro">A selection of my public repositories, from data platforms and AI applications to analytics and learning resources.</p>
+
+  {% assign project_groups = site.data.projects | group_by: "category" %}
+  <div class="projects-content">
+    <div class="project-tabs" role="tablist" aria-label="Project categories" hidden>
+      {% for group in project_groups %}
+        <button class="project-tab" type="button" role="tab" id="project-tab-{{ forloop.index }}" aria-controls="project-panel-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{{ group.name | escape }}</button>
+      {% endfor %}
+    </div>
+
+    {% for group in project_groups %}
+      <section class="project-category" id="project-panel-{{ forloop.index }}" aria-labelledby="project-category-{{ forloop.index }}">
+        <h4 id="project-category-{{ forloop.index }}">{{ group.name | escape }}</h4>
+        <div class="project-grid">
+          {% for project in group.items %}
+            <article class="project-card">
+              <div class="project-heading">
+                <img class="skill-icon" src="{{ project.icon | relative_url }}" alt="" loading="lazy" />
+                <h5>{{ project.name | escape }}</h5>
+              </div>
+              <p>{{ project.description | escape }}</p>
+              <div class="tags" aria-label="Technologies">
+                {% for tag in project.tags %}
+                  <span class="tag">{{ tag | escape }}</span>
+                {% endfor %}
+              </div>
+              <div class="project-links">
+                <a href="{{ project.url | escape }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ project.name | escape }} on GitHub (opens in a new tab)">View on GitHub <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
 </section>

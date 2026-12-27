@@ -76,6 +76,7 @@ This generates the static website into the `_site` folder.
 .
 ├── _config.yml
 ├── _data/
+│   ├── projects.yml
 │   └── skills.csv
 ├── _includes/
 │   └── portfolio/
@@ -124,11 +125,21 @@ The CSV includes fields such as:
 - order
 - category
 - name
-- years
 - level
 - description
+- icon
+- companies
 
 This makes it easy to maintain and update technical skills without modifying the HTML template.
+
+The `companies` column connects a skill to Experience using lowercase identifiers separated by `|`, for example
+`edenred|avanade`. Supported identifiers are `edenred`, `avanade`, `capgemini` and `porini`; leave the field empty when
+the skill should not appear under an experience.
+Experience skills scroll continuously on one line. Click a skills panel to open the Skills section.
+
+## Projects Data
+
+The Projects section is maintained in `_data/projects.yml`. Each entry contains a name, category, icon path, technical description, GitHub repository URL, and technology tags. Reuse an icon from `assets/skills/` and use the same category names as `_data/skills.csv`; projects are grouped into category tabs in their first appearance order. Add or update entries when repositories change; the list is static and is not synchronized automatically with GitHub.
 
 ## Customization
 
@@ -136,6 +147,7 @@ To update the site content:
 
 - edit the sections in `index.markdown`
 - update the CSV file in `_data/skills.csv`
+- update the repositories in `_data/projects.yml`
 - modify the styling in `assets/css/portfolio.css`
 - adjust the layout in `_layouts/home.html`
 - add or update logic in `assets/js/site.js`

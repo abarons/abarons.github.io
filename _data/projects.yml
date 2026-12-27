@@ -1,0 +1,91 @@
+# Add repositories here using the same category names as in skills.csv.
+- name: SQL Server Data Warehouse Platform
+  category: Data Engineering
+  icon: /assets/skills/microsoftsqlserver.svg
+  description: "An on-premises data platform demo with a synthetic retail ERP, SQL Server landing tables, metadata-driven ingestion and SSIS orchestration. The dimensional warehouse and semantic model are work in progress."
+  url: https://github.com/abarons/SQL-Server-Data-Warehouse-Platform
+  tags: [SQL Server, T-SQL, SSIS, SSAS, Data Warehousing]
+
+- name: Power BI Service Discovery
+  category: Data Engineering
+  icon: /assets/skills/power-bi.svg
+  description: "PowerShell scripts inventory Power BI workspaces, reports, semantic models and other tenant metadata. Results are exported to CSV or JSON for assessment without modifying tenant content."
+  url: https://github.com/abarons/DiscoveryTenantPowerBI
+  tags: [PowerShell, Power BI, REST API]
+
+- name: Genie Chat
+  category: Data Engineering
+  icon: /assets/skills/python.svg
+  description: "A Django chat application using Microsoft Foundry language models and Azure SQL Database. It includes user authentication, conversation history and audit events, with deployment to Azure App Service."
+  url: https://github.com/abarons/GenieChat
+  tags: [Python, Django, Microsoft Foundry, Azure SQL]
+
+- name: SuperForecast
+  category: Data Science
+  icon: /assets/skills/r.svg
+  description: "An R library and Shiny interface that classify SKU demand histories and apply forecasting methods suited to each series, including Croston and exponential smoothing. Results can be reviewed and exported as CSV."
+  url: https://github.com/abarons/SuperForecastR
+  tags: [R, Shiny, Time Series, Machine Learning]
+
+- name: Clustering RFM
+  category: Data Science
+  icon: /assets/skills/r.svg
+  description: "Customer segmentation using recency, frequency and monetary metrics, with two clustering variants, silhouette diagnostics and predictions for new customers. A Shiny interface supports exploration and CSV export."
+  url: https://github.com/abarons/ClusteringRFM
+  tags: [R, Shiny, Clustering, RFM, Machine Learning]
+
+- name: Recommendations R
+  category: Data Science
+  icon: /assets/skills/r.svg
+  description: "A market basket analysis application that trains Apriori association rules and generates customer-specific product recommendations. The Shiny interface supports training, preview and export."
+  url: https://github.com/abarons/RecommendationsR
+  tags: [R, Shiny, Apriori, Machine Learning]
+
+- name: Cluster App
+  category: Data Science
+  icon: /assets/skills/r.svg
+  description: "An alpha Shiny application for exploring clustering algorithms, including k-means, hierarchical clustering, DBSCAN and Gaussian mixtures. Users can upload CSV data and download model results."
+  url: https://github.com/abarons/clusterApp
+  tags: [R, Shiny, Clustering, Machine Learning]
+
+- name: Course - Machine Learning with R
+  category: Data Science
+  icon: /assets/skills/r.svg
+  description: "Course slides, demonstrations and exercises covering regression, classification, clustering and model evaluation in R. The examples are intended for learning and experimentation."
+  url: https://github.com/abarons/CorsoMachineLearningConR
+  tags: [R, Machine Learning, Training]
+
+- name: Course - SQL Server Analysis Services Tabular
+  category: Data Engineering
+  icon: /assets/skills/azure-analysis-services.svg
+  description: "Practical course material on SSAS Tabular, including slides and SQL Server database backups used as data sources for tabular modelling exercises."
+  url: https://github.com/abarons/CorsoSQLServerAnalysisServicesTabular
+  tags: [SQL Server, SSAS, Training]
+
+- name: Course -Big Data with R
+  category: Data Science
+  icon: /assets/skills/r.svg
+  description: "Slides and R exercises from an early Big Data course, shared as educational experiments rather than production-ready code."
+  url: https://github.com/abarons/CorsoBigDataConR
+  tags: [R, Big Data, Training]
+
+- name: Course -Statistics with R
+  category: Data Science
+  icon: /assets/skills/r.svg
+  description: "Slides, datasets and R exercises on data cleaning, descriptive statistics, correlations, distributions and probability."
+  url: https://github.com/abarons/CorsoStatisticaConR
+  tags: [R, Statistics, Training]
+
+- name: Course - R Language
+  category: Data Science
+  icon: /assets/skills/r.svg
+  description: "Introductory R course material with slides, datasets and exercises, including examples that use C++ through Rcpp."
+  url: https://github.com/abarons/CorsoR
+  tags: [R, Training]
+
+- name: Personal Portfolio
+  category: Data Engineering
+  icon: /assets/skills/git.svg
+  description: "This personal portfolio is a static GitHub Pages site built with Jekyll and Liquid, using a custom responsive theme and data-driven sections."
+  url: https://github.com/abarons/abarons.github.io
+  tags: [Jekyll, Liquid, HTML, CSS]
